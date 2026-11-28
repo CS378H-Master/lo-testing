@@ -140,6 +140,13 @@ LO_RUNTIME_WASM_LIB="$LO_ROOT/runtime/target/wasm32-unknown-unknown/release/libl
 #
 # The grading container has a network connection and a warm Cargo registry, but
 # builds are on a slow, single-core machine — keep it under ~10 minutes.
+#
+# FILE MODES ARE NOT PRESERVED: Gradescope extracts your upload (zip or GitHub)
+# with every executable bit cleared. Anything you ship as a ready-made program
+# (a script, a prebuilt helper, a debugger that is not compiled here) must
+# either be invoked through its interpreter (`bash "$LO_ROOT/tools/x.sh"`,
+# `python3 …`) or have its mode restored here: `chmod +x "$LO_ROOT/tools/x.sh"`.
+# Binaries that cargo/make build during lo-build are fine.
 # -----------------------------------------------------------------------------
 lo-build() {
     : # TODO: build your compiler, your runtime for both targets and your debugger, e.g.
@@ -318,6 +325,11 @@ lo-emit-asm-debug() {
 #               whose program prints will fail.
 #   stderr    : yours to use; shown to you on failure, never compared
 #   exit      : 0 normally. A non-zero status does not fail a matching transcript.
+#
+# If your debugger is a script rather than something lo-build compiles, run it
+# through its interpreter or chmod +x it in lo-build (see the note there): the
+# upload clears executable bits, and a `Permission denied` here fails every
+# transcript row.
 #
 # The transcript is compared byte-for-byte with the golden, ignoring only
 # trailing whitespace at the very end. The conventions the goldens follow (where
