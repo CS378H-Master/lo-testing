@@ -1,0 +1,31 @@
+// Resolve non-code source lines in two functions, then hit the loop site twice.
+// Ordinary exit: 31.
+
+class Scale () {
+    int grow(int input) {
+        return (input * 4);
+    }
+
+    int reduce(int input) {
+        // Breakpoint request in the callee starts here.
+
+        return (input - 1);
+    }
+}
+
+class Main () {
+    int main() {
+        Scale scale;
+        int count, value;
+        scale = new Scale();
+        count = 0;
+        value = 2;
+        while ((count < 2)) {
+            // Breakpoint request inside the loop starts here.
+
+            value = scale.grow(value);
+            count = (count + 1);
+        }
+        return scale.reduce(value);
+    }
+}

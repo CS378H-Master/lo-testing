@@ -1,0 +1,8 @@
+Breakpoint 1 at test_03_qualified_dispatch.lo:6 (measure)
+Breakpoint 2 at test_03_qualified_dispatch.lo:13 (measure)
+Breakpoint 3 at test_03_qualified_dispatch.lo:26 (main)
+Hit breakpoint 2: test_03_qualified_dispatch.lo:13
+Hit breakpoint 1: test_03_qualified_dispatch.lo:6
+Hit breakpoint 1: test_03_qualified_dispatch.lo:6
+Hit breakpoint 3: test_03_qualified_dispatch.lo:26
+Debuggee exited with code 20

@@ -1,0 +1,37 @@
+// Step into one call and over the next, editing stack, object, and register values.
+// Ordinary exit: 0. Scripted exit: 18.
+
+class Meter (int value;) [ Meter(int start) { value = start; } ] {
+    int absorb(int delta) {
+        int sum;
+        sum = (value + delta);
+        return sum;
+    }
+}
+
+class Gauge extends Meter (bool calibrated;) [
+    Gauge(int start) {
+        super(start);
+        calibrated = true;
+    }
+] {}
+
+class Main () {
+    int main() {
+        Meter gauge;
+        int adjustment, first, second;
+        bool enabled;
+        String tag;
+        gauge = new Gauge(8);
+        adjustment = 3;
+        enabled = false;
+        tag = "trial";
+        first = gauge.absorb(adjustment);
+        second = gauge.absorb(first);
+        if (enabled) {
+            return second;
+        } else {
+            return 0;
+        }
+    }
+}

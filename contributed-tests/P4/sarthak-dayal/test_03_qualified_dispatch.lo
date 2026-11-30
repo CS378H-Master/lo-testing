@@ -1,0 +1,28 @@
+// Break on both definitions of the same method name during virtual and super calls.
+// Ordinary exit: 20.
+
+class Base () {
+    int measure(int seed) {
+        return (seed + 2);
+    }
+}
+
+class Child extends Base () [ Child() { super(); } ] {
+    int measure(int seed) {
+        int original;
+        original = super.measure(seed);
+        return (original * 3);
+    }
+}
+
+class Main () {
+    int main() {
+        Base inherited, plain;
+        int first, second;
+        inherited = new Child();
+        plain = new Base();
+        first = inherited.measure(4);
+        second = plain.measure(first);
+        return second;
+    }
+}

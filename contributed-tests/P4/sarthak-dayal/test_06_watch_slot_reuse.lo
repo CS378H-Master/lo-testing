@@ -1,0 +1,26 @@
+// Reuse one of four local watch slots, then watch a field after releasing the locals.
+// Ordinary exit: 46.
+
+class Ledger (int balance;) {
+    int post() {
+        int debit, credit, audit, total, epoch, checksum;
+        checksum = 0;
+        // A second statement on each watched line keeps the trap PC on the write line.
+        debit = 4; checksum = (checksum + debit);
+        credit = 9; checksum = (checksum + credit);
+        audit = 80;
+        total = (credit - debit); checksum = (checksum + total);
+        epoch = 6; checksum = (checksum + epoch);
+        debit = 3;
+        balance = (total + epoch); checksum = (checksum + balance);
+        return (balance + checksum);
+    }
+}
+
+class Main () {
+    int main() {
+        Ledger ledger;
+        ledger = new Ledger(0);
+        return ledger.post();
+    }
+}

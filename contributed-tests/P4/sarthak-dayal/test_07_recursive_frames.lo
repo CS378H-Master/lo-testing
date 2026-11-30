@@ -1,0 +1,33 @@
+// Unwind alternating methods with different argument values in each frame.
+// Ordinary exit: 14.
+
+class Token (int bias;) { int get_bias() { return bias; } }
+
+class Walker () {
+    int descend(int depth, Token weight, bool from_relay) {
+        int answer;
+        if ((depth = 0)) {
+            return (0 - weight.get_bias());
+        } else {
+            answer = this.relay((depth - 1), weight, false);
+            return (answer + depth);
+        }
+    }
+    int relay(int depth, Token weight, bool from_relay) {
+        int answer;
+        answer = this.descend(depth, weight, true);
+        return (answer - 2);
+    }
+}
+
+class Main () {
+    int main() {
+        Token weight;
+        Walker walker;
+        int answer;
+        weight = new Token(5);
+        walker = new Walker();
+        answer = walker.descend(2, weight, false);
+        return (answer + 20);
+    }
+}

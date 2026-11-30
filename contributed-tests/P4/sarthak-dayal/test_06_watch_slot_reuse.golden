@@ -1,0 +1,24 @@
+Breakpoint 1 at test_06_watch_slot_reuse.lo:9 (post)
+Hit breakpoint 1: test_06_watch_slot_reuse.lo:9
+Hardware watchpoint 2: debit
+Hardware watchpoint 3: credit
+Hardware watchpoint 4: audit
+Hardware watchpoint 5: total
+Hit watchpoint 2: debit at test_06_watch_slot_reuse.lo:9
+Old value = 0
+New value = 4
+Hardware watchpoint 6: epoch
+Hit watchpoint 3: credit at test_06_watch_slot_reuse.lo:10
+Old value = 0
+New value = 9
+Hit watchpoint 5: total at test_06_watch_slot_reuse.lo:12
+Old value = 0
+New value = 5
+Hit watchpoint 6: epoch at test_06_watch_slot_reuse.lo:13
+Old value = 0
+New value = 6
+Hardware watchpoint 7: this.balance
+Hit watchpoint 7: this.balance at test_06_watch_slot_reuse.lo:15
+Old value = 0
+New value = 11
+Debuggee exited with code 46

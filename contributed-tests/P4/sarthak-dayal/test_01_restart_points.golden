@@ -1,0 +1,10 @@
+Breakpoint 1 at test_01_restart_points.lo:6 (advance)
+Breakpoint 2 at test_01_restart_points.lo:10 (seal)
+Hit breakpoint 1: test_01_restart_points.lo:6
+Hit breakpoint 2: test_01_restart_points.lo:10
+Breakpoint 3 at test_01_restart_points.lo:21 (main)
+Hit breakpoint 3: test_01_restart_points.lo:21
+Debuggee exited with code 22
+Hit breakpoint 2: test_01_restart_points.lo:10
+Hit breakpoint 3: test_01_restart_points.lo:21
+Debuggee exited with code 22

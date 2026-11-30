@@ -1,0 +1,8 @@
+Breakpoint 1 at test_05_abort_output.lo:12 (deliver)
+Breakpoint 2 at test_05_abort_output.lo:17 (deliver)
+Hit breakpoint 1: test_05_abort_output.lo:12
+Hit breakpoint 1: test_05_abort_output.lo:12
+Hit breakpoint 2: test_05_abort_output.lo:17
+Debuggee exited with code 102
+Hit breakpoint 2: test_05_abort_output.lo:17
+Debuggee exited with code 102

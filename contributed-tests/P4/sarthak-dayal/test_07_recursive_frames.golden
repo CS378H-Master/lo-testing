@@ -1,0 +1,14 @@
+Breakpoint 1 at test_07_recursive_frames.lo:10 (descend)
+Breakpoint 2 at test_07_recursive_frames.lo:31 (main)
+Hit breakpoint 1: test_07_recursive_frames.lo:10
+#0   descend (depth=0, weight=<heap>, from_relay=true) at test_07_recursive_frames.lo:10
+#1   relay (depth=0, weight=<heap>, from_relay=false) at test_07_recursive_frames.lo:18
+#2   descend (depth=1, weight=<heap>, from_relay=true) at test_07_recursive_frames.lo:12
+#3   relay (depth=1, weight=<heap>, from_relay=false) at test_07_recursive_frames.lo:18
+#4   descend (depth=2, weight=<heap>, from_relay=false) at test_07_recursive_frames.lo:12
+#5   main () at test_07_recursive_frames.lo:30
+weight = Token@<heap> (bias = 5)
+Hit breakpoint 2: test_07_recursive_frames.lo:31
+#0   main () at test_07_recursive_frames.lo:31
+answer = -6
+Debuggee exited with code 14

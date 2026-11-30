@@ -1,0 +1,30 @@
+// Separate the debuggee's output from the transcript, then run again after an abort.
+// Ordinary exit: 102 (null receiver).
+
+class Valve () {
+    int release(int pressure) {
+        return (pressure + 10);
+    }
+}
+
+class Relay (Valve standby;) {
+    int deliver(int pressure) {
+        if ((pressure < 2)) {
+            return pressure;
+        } else {
+            out.print_string("opening standby valve");
+            out.println();
+            return standby.release(pressure);
+        }
+    }
+}
+
+class Main () {
+    int main() {
+        Relay relay;
+        int checked;
+        relay = new Relay(null);
+        checked = relay.deliver(1);
+        return relay.deliver((checked + 2));
+    }
+}

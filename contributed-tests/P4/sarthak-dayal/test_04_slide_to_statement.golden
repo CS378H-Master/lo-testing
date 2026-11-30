@@ -1,0 +1,6 @@
+Breakpoint 1 at test_04_slide_to_statement.lo:26 (main)
+Breakpoint 2 at test_04_slide_to_statement.lo:12 (reduce)
+Hit breakpoint 1: test_04_slide_to_statement.lo:26
+Hit breakpoint 1: test_04_slide_to_statement.lo:26
+Hit breakpoint 2: test_04_slide_to_statement.lo:12
+Debuggee exited with code 31

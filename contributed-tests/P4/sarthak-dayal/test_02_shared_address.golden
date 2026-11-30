@@ -1,0 +1,8 @@
+Breakpoint 1 at test_02_shared_address.lo:6 (mix)
+Breakpoint 2 at test_02_shared_address.lo:6 (mix)
+Hit breakpoint 1: test_02_shared_address.lo:6
+Breakpoint 3 at test_02_shared_address.lo:6 (mix)
+Hit breakpoint 3: test_02_shared_address.lo:6
+Breakpoint 4 at test_02_shared_address.lo:21 (main)
+Hit breakpoint 4: test_02_shared_address.lo:21
+Debuggee exited with code 45

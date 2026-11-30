@@ -1,0 +1,23 @@
+// Restart one stopped debuggee, then run again after exit.
+// Ordinary exit: 22.
+
+class Track () {
+    int advance(int input) {
+        return (input + 4);
+    }
+
+    int seal(int input) {
+        return (input * 3);
+    }
+}
+
+class Main () {
+    int main() {
+        Track track;
+        int first, second;
+        track = new Track();
+        first = track.advance(2);
+        second = track.seal(first);
+        return track.advance(second);
+    }
+}

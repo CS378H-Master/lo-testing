@@ -1,0 +1,23 @@
+// Delete breakpoint aliases in different orders while a loop calls their target.
+// Ordinary exit: 45.
+
+class Mixer () {
+    int mix(int value, int salt) {
+        return ((value * 3) + salt);
+    }
+}
+
+class Main () {
+    int main() {
+        Mixer mixer;
+        int round, value;
+        mixer = new Mixer();
+        round = 1;
+        value = 1;
+        while ((round < 4)) {
+            value = mixer.mix(value, round);
+            round = (round + 1);
+        }
+        return value;
+    }
+}
