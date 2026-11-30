@@ -54,7 +54,9 @@ make them as follows; the oracle's README states the same list with more detail.
    fires first. Graded scripts use `continue`, never `step`/`next`, past the return of `Main.main`.
 5. A watchpoint stop names the line containing the pc after the write (the row at or before it),
    so a write that ends a statement reports the next statement's line. Both a watchpoint and a
-   breakpoint that fire on the same instruction are reported, in numbering order.
+   breakpoint that fire on the same instruction are reported, in numbering order. A write that
+   leaves the value unchanged is not reported (gdb's rule); graded scripts never depend on it, so
+   every watched write in the corpus changes the value.
 6. Breakpoints and watchpoints share one numbering from 1, in the order set.
 7. Backtraces list LO methods and constructors only, newest first from `#0`; runtime, libc and
    C-entry frames are omitted. A caller's line is the line of its call. `ARGS` are `name=V`
